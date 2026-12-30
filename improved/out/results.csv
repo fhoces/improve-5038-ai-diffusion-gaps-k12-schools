@@ -1,0 +1,21 @@
+measure,spec,kind,coef,se,n,place
+FRPL share,baseline,unstandardized,-0.863998499186,0.167673698944,848,Table C.1 col 1-2; Figure 3(d)
+FRPL share,baseline,std_per_sd_disadvantage,-0.189853620937,0.0368443451123,848,Table C.1 col 1-2; Figure 3(d)
+FRPL share,controls,unstandardized,-0.970874163952,0.168223508406,848,Table C.1 col 1-2; Figure 3(d)
+FRPL share,controls,std_per_sd_disadvantage,-0.213338305187,0.0369651593467,848,Table C.1 col 1-2; Figure 3(d)
+SEDA achievement,baseline,unstandardized,0.292077030327,0.112042381491,848,Table C.1 col 3-4; Figure 3(d)
+SEDA achievement,baseline,std_per_sd_disadvantage,-0.0989053562098,0.0379406475052,848,Table C.1 col 3-4; Figure 3(d)
+SEDA achievement,controls,unstandardized,0.32071332097,0.111991908182,848,Table C.1 col 3-4; Figure 3(d)
+SEDA achievement,controls,std_per_sd_disadvantage,-0.1086023958,0.0379235558475,848,Table C.1 col 3-4; Figure 3(d)
+"Log neighborhood median income, public sample",baseline,unstandardized,0.351600526247,0.0983330126799,848,Figure 3(d) (sample not stated)
+"Log neighborhood median income, public sample",baseline,std_per_sd_disadvantage,-0.142431834114,0.0398342730015,848,Figure 3(d) (sample not stated)
+"Log neighborhood median income, public sample",controls,unstandardized,0.350195568014,0.0953632085023,848,Figure 3(d) (sample not stated)
+"Log neighborhood median income, public sample",controls,std_per_sd_disadvantage,-0.141862691686,0.0386312183293,848,Figure 3(d) (sample not stated)
+"Log neighborhood median income, all schools",baseline,unstandardized,0.259419461919,0.0792051791788,1228,Table C.1 col 5-6; Figure 3(d)
+"Log neighborhood median income, all schools",baseline,std_per_sd_disadvantage,-0.105359761129,0.0321681291632,1228,Table C.1 col 5-6; Figure 3(d)
+"Log neighborhood median income, all schools",controls,unstandardized,0.261639812366,0.0774007855592,1228,Table C.1 col 5-6; Figure 3(d)
+"Log neighborhood median income, all schools",controls,std_per_sd_disadvantage,-0.106261526905,0.031435298714,1228,Table C.1 col 5-6; Figure 3(d)
+charter gap,baseline,sector,-0.0261657350921,0.129129826818,1085,Table C.2; Figure 4
+charter gap,controls,sector,-0.0701762157049,0.123422202333,1085,Table C.2; Figure 4
+private gap,baseline,sector,-0.322140172602,0.0892219383243,1141,Table C.2; Figure 4
+private gap,controls,sector,-0.313333987393,0.0885435619492,1141,Table C.2; Figure 4

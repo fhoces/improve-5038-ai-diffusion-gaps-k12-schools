@@ -1,0 +1,10 @@
+estimate	printed value	standard error	N	place	status in this build
+FRPL share, baseline	-0.359	0.110	932	Table C.1 column 1	not compared: the survey answers are private, our inputs are made up
+FRPL share, controls	-0.368	0.156	932	Table C.1 column 2	not compared
+SEDA achievement, baseline	0.269	0.072	932	Table C.1 column 3	not compared
+SEDA achievement, controls	0.302	0.108	932	Table C.1 column 4	not compared
+Log neighborhood median income, baseline	0.170	0.054	1228	Table C.1 column 5	not compared
+Log neighborhood median income, controls	0.126	0.067	1228	Table C.1 column 6	not compared
+Disadvantage gap, per SD, range over measures	-0.07 to -0.11			abstract; Figure 3 panel (d), values read off the figure	not compared
+Charter gap, baseline / controls	-0.236 / -0.327	0.112 / 0.124	1085	Table C.2 columns 1-2	not compared
+Private gap, baseline / controls	-0.438 / -0.392	0.086 / 0.100	1129	Table C.2 columns 3-4	not compared

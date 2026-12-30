@@ -1,0 +1,145 @@
+{
+  "switches": {
+    "pd_pillar_top": {
+      "value": "effective",
+      "options": [
+        "effective",
+        "staff25_2h"
+      ],
+      "place": "Appendix A.1 item 7 (appendix printed page 5) against the notes of Figures C.1, C.2, C.4 and C.5",
+      "why": "Appendix A.1 is named in section 6.1 as giving the full coding rules"
+    },
+    "public_sample": {
+      "value": "common_observed",
+      "options": [
+        "common_observed",
+        "all_public",
+        "nlsd_linked",
+        "seda_observed"
+      ],
+      "place": "Table C.1 (its N falls short of the 1,085 public and charter schools of section 3); notes of Figure C.5 ('common public-school sample'); notes of Figure E.1 (the FRPL row in the common public-school sample controls for FRPL missingness)",
+      "why": "FRPL and SEDA columns share one N; the paper names a common public-school sample without defining it"
+    },
+    "logit_income": {
+      "value": "log",
+      "options": [
+        "log",
+        "level"
+      ],
+      "place": "Table A.2 notes (log neighborhood median income) against footnote 4 (median household income)",
+      "why": "the table notes list the seven predictors one by one"
+    },
+    "trim_on": {
+      "value": "weights",
+      "options": [
+        "weights",
+        "propensity"
+      ],
+      "place": "footnote 4 and Table A.2 notes ('trimmed at the 1st and 99th percentiles')",
+      "why": "the notes say the weights are trimmed"
+    },
+    "index_missing": {
+      "value": "kling",
+      "options": [
+        "kling",
+        "mean_available"
+      ],
+      "place": "section 6.1 and Appendix A.1 (Kling et al. 2007)",
+      "why": "Kling et al. set a missing component to its mean when one component is present"
+    },
+    "measure_std_weighted": {
+      "value": true,
+      "options": [
+        true,
+        false
+      ],
+      "place": "Figure 3 notes (each measure of disadvantage is rescaled to mean zero and unit standard deviation)",
+      "why": "all other statistics of the paper are IPW-weighted"
+    },
+    "index_std_base": {
+      "value": "all_respondents",
+      "options": [
+        "all_respondents",
+        "regression_sample"
+      ],
+      "place": "Appendix A.1 ('to the inverse-probability-weighted survey distribution')",
+      "why": "the survey distribution is that of all retained respondents"
+    },
+    "sector_source": {
+      "value": "survey",
+      "options": [
+        "survey",
+        "frame"
+      ],
+      "place": "section 3 (1,085 public incl. 87 charter, 143 private, 26 other or unclassifiable)",
+      "why": "an 'other or unclassifiable' type can only come from the answers"
+    },
+    "impute_means": {
+      "value": true,
+      "options": [
+        true,
+        false
+      ],
+      "place": "footnote 3 (LEA, county, full frame means)",
+      "why": "stated in the paper"
+    },
+    "income_fill": {
+      "value": "log",
+      "options": [
+        "log",
+        "level"
+      ],
+      "place": "footnote 3 (means among observed schools) and Table A.2 notes (log neighborhood median income); listed by the second check, 29 December 2026",
+      "why": "the logit and the regressions use log income, so the means are taken on that scale"
+    },
+    "ccd_share_cap": {
+      "value": "drop_above_1",
+      "options": [
+        "drop_above_1",
+        "keep"
+      ],
+      "place": "footnote 3 (CCD enrollment and lunch program files 2023-24); listed by the second check, 29 December 2026",
+      "why": "a share above 1 is not a share; such a school falls to the means"
+    }
+  },
+  "items": {
+    "_note": "Our item names and answer codes: the questionnaire is not published (Table A.1 summarizes it). Made-up files use these codes.",
+    "policy_status": {
+      "none": 0,
+      "draft": 1,
+      "district": 2,
+      "school": 3
+    },
+    "policy_topics": [
+      "pol_topic_privacy",
+      "pol_topic_honesty",
+      "pol_topic_sped",
+      "pol_topic_access",
+      "pol_topic_filter"
+    ],
+    "policy_topics_min": 3,
+    "student_stance_encouraged": 1,
+    "teacher_years": [
+      "teach_use_2022",
+      "teach_use_2023",
+      "teach_use_2024",
+      "teach_use_2025"
+    ],
+    "principal_tasks": [
+      "pr_use_admin",
+      "pr_use_data",
+      "pr_use_pd",
+      "pr_use_meetings"
+    ],
+    "future_top_codes": [
+      4,
+      5
+    ],
+    "tutoring_yes": 1,
+    "pd_effective_codes": [
+      4,
+      5
+    ],
+    "pd_staff25_2h_yes": 1
+  }
+}

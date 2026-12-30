@@ -1,0 +1,6 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/fake/
+improved/out/*.tmp
+.DS_Store

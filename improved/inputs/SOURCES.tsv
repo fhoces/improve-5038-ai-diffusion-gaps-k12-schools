@@ -1,0 +1,5 @@
+file	address	date	sha256
+fake/frame.csv	made up by code/make_fake.py --seed 5038 (no public address; not the authors' data, not a real file)	2026-12-29	4a497f2d7135ce7a3d4b348d2ee16fa991a251e2dd0652190ffbc2bb343f5a8a
+fake/survey.csv	made up by code/make_fake.py --seed 5038 (no public address; not the authors' data, not a real file)	2026-12-29	cb22f636a820896a89d833beae9c3828d441f82260d1f1e92a09548546e1d558
+fake/ccd_lunch.csv	made up by code/make_fake.py --seed 5038 (no public address; not the authors' data, not a real file)	2026-12-29	61554d864f6baa42d61832fbd963193f0c7e3eec233fe676b826cb4078d3d64d
+fake/ccd_membership.csv	made up by code/make_fake.py --seed 5038 (no public address; not the authors' data, not a real file)	2026-12-29	019cd06b1748c9f54eafb1e8886b2ea09d8b70295a027bbed4a73298d7e0ebf3

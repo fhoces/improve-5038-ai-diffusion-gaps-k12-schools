@@ -1,0 +1,12 @@
+switch	value	options	place in the paper	why this default
+pd_pillar_top	effective	effective/staff25_2h	Appendix A.1 item 7 (appendix printed page 5) against the notes of Figures C.1, C.2, C.4 and C.5	Appendix A.1 is named in section 6.1 as giving the full coding rules
+public_sample	common_observed	common_observed/all_public/nlsd_linked/seda_observed	Table C.1 (its N falls short of the 1,085 public and charter schools of section 3); notes of Figure C.5 ('common public-school sample'); notes of Figure E.1 (the FRPL row in the common public-school sample controls for FRPL missingness)	FRPL and SEDA columns share one N; the paper names a common public-school sample without defining it
+logit_income	log	log/level	Table A.2 notes (log neighborhood median income) against footnote 4 (median household income)	the table notes list the seven predictors one by one
+trim_on	weights	weights/propensity	footnote 4 and Table A.2 notes ('trimmed at the 1st and 99th percentiles')	the notes say the weights are trimmed
+index_missing	kling	kling/mean_available	section 6.1 and Appendix A.1 (Kling et al. 2007)	Kling et al. set a missing component to its mean when one component is present
+measure_std_weighted	True	True/False	Figure 3 notes (each measure of disadvantage is rescaled to mean zero and unit standard deviation)	all other statistics of the paper are IPW-weighted
+index_std_base	all_respondents	all_respondents/regression_sample	Appendix A.1 ('to the inverse-probability-weighted survey distribution')	the survey distribution is that of all retained respondents
+sector_source	survey	survey/frame	section 3 (1,085 public incl. 87 charter, 143 private, 26 other or unclassifiable)	an 'other or unclassifiable' type can only come from the answers
+impute_means	True	True/False	footnote 3 (LEA, county, full frame means)	stated in the paper
+income_fill	log	log/level	footnote 3 (means among observed schools) and Table A.2 notes (log neighborhood median income); listed by the second check, 29 December 2026	the logit and the regressions use log income, so the means are taken on that scale
+ccd_share_cap	drop_above_1	drop_above_1/keep	footnote 3 (CCD enrollment and lunch program files 2023-24); listed by the second check, 29 December 2026	a share above 1 is not a share; such a school falls to the means

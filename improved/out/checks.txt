@@ -1,0 +1,12 @@
+Internal checks of the chain (made-up inputs: the numbers below mean nothing about schools)
+PASSED	weights sum to the number of respondents	1254.000000 vs 1254
+PASSED	Table A.2 balance, frpl_share: IPW respondent mean closer to the frame mean than the raw mean	frame 0.4732 raw 0.5623 ipw 0.4816
+PASSED	Table A.2 balance, bg_poverty_rate: IPW respondent mean closer to the frame mean than the raw mean	frame 16.7954 raw 19.1508 ipw 17.0093
+PASSED	Table A.2 balance, income_term: IPW respondent mean closer to the frame mean than the raw mean	frame 11.1229 raw 10.9821 ipw 11.0979
+PASSED	Table A.2 balance, bg_white_share: IPW respondent mean closer to the frame mean than the raw mean	frame 60.7121 raw 54.3655 ipw 59.4894
+PASSED	Table A.2 balance, bg_black_share: IPW respondent mean closer to the frame mean than the raw mean	frame 13.3084 raw 15.6360 ipw 13.7985
+PASSED	Table A.2 balance, bg_asian_share: IPW respondent mean closer to the frame mean than the raw mean	frame 4.9551 raw 5.5909 ipw 5.0549
+PASSED	Table A.2 balance, private: IPW respondent mean closer to the frame mean than the raw mean	frame 0.1487 raw 0.1172 ipw 0.1448
+PASSED	public sample holds no private or other-type school	sectors ['charter', 'public']
+PASSED	index has IPW mean 0 and SD 1 over all respondents	mean 5.67e-18 sd 1.000000000
+PASSED	respondent counts by sector (section 3 sizes are a shape of the made-up files, not a target)	{'public': 998, 'private': 143, 'charter': 87, 'other': 26}

@@ -1,0 +1,105 @@
+Frozen note, study 5038, "AI Diffusion Gaps: Unequal Integration of AI Across K-12 Schools" (Campos and Singleton, NBER Working Paper 35347, June 2026)
+Clock (command date, pasted as printed): Tue Dec 29 19:06:46 PST 2026
+Written before any code of this build existed and before any number of ours was seen.
+
+ROUTE
+Route 3: key data private (the authors' own survey of 1,254 school principals, December 2025 to February 2026), method described in detail.
+Code of ours written from the paper, tested on made-up files shaped as the paper describes them. Level 3 of 6, mark
+"our code, never run on the authors' data". Search for materials published since the score (29 December 2026): gh search repos by title
+and by topic (none), the GitHub account of the first author (two repositories, neither on this paper), the first author's research page
+(lists the paper as under review, links a brief, a podcast, no code or data), DataCite search (0 candidates). No package.
+
+MAIN NUMBER AND ITS PLACE
+The disadvantage gap: one standard deviation more disadvantage goes with an AI integration index lower by 0.07 to 0.11 SD [paraphrased
+in the public copy] (abstract; section 6.2, printed page 11 to 12). Plotted as standardized slopes in Figure 3 panel (d), printed page 13, values
+only inside the figure (read by eye at intake: about -0.100 FRPL share, -0.113 SEDA achievement, -0.076 and -0.083 log neighborhood income).
+Unstandardized form, Table C.1 (appendix printed page 17), baseline columns: FRPL share -0.359 (SE 0.110), N 932; SEDA achievement 0.269
+(0.072), N 932; log neighborhood median income 0.170 (0.054), N 1,228. Controls columns: -0.368 (0.156), 0.302 (0.108), 0.126 (0.067).
+Runner-up (same chain, built too): sector gaps, Table C.2: charter -0.236 baseline, -0.327 controls; private -0.438 and -0.392.
+These printed values go in test/ only. They cannot be met: the survey answers are private and our inputs are made up.
+
+MATCH RULE (frozen in these words, not applicable here because no real data are run)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant
+or "no effect", it must round to the printed digits. Both conditions hold together. A target read off a figure with no printed digits: the
+4 percent band alone decides, no rounding test. For a coefficient its standard error is reported beside it.
+
+INPUTS (all made up by code/make_fake.py, seed fixed; none is the authors' or a real file)
+1. frame.csv: the invitation frame, one row per invited school (paper: 73,239 contacts from the NCES CCD and PSS universes, Table A.2 and
+   A.3 notes). Columns: ids (invite_id, ncessch for public, ppin for private), sector from the frame, state, LEA and county codes,
+   incentive arm, NLSD link flag, NLSD covariates (FRPL share, enrollment), SEDA achievement, block group covariates (poverty rate, median
+   household income, White, Black, Hispanic, Asian shares). Blanks where the paper says data are missing (no FRPL or SEDA for private schools,
+   no NLSD link for many charter and private schools, footnote 3).
+2. ccd_lunch.csv and ccd_membership.csv: shaped after the CCD 2023-24 long files (school id NCESSCH, DATA_GROUP, LUNCH_PROGRAM or
+   TOTAL_INDICATOR, STUDENT_COUNT), used to fill FRPL share for public schools not linked to NLSD (footnote 3). Never checked against a
+   downloaded CCD file in this build (the NCES file page is built by script and no file was fetched).
+3. survey.csv: one row per retained principal (1,254 rows: 1,085 public of which 87 charter, 143 private, 26 other, section 3), keyed by
+   invite_id, with the items behind the seven pillars of Appendix A.1, the reported school type, and item blanks.
+No public file was downloaded. The real survey questionnaire is not published (Table A.1 only summarizes it), so item names and answer codes
+are ours, mapped to the pillars in code/settings.json.
+
+STEPS (enough for a stranger to compute the same number from the same files)
+S1 Covariates: FRPL share from NLSD when linked; else (free + reduced-price lunch counts) / total membership from the CCD-shaped files; else
+   mean among frame schools in the same LEA, then same county, then the whole frame (footnote 3). A flag marks every value not observed
+   directly (filled from CCD counts is observed; imputed by means is flagged missing). Same chain for SEDA (no CCD fill) and block group
+   covariates. Private schools: FRPL and SEDA stay missing.
+S2 Response weights (footnote 4 and Table A.2 notes): logit of responded (invite_id in survey) on the full frame with seven predictors:
+   FRPL share, block group poverty rate, log block group median income, White, Black, Asian shares, private indicator. FRPL of private schools
+   enters as 0 (the private indicator absorbs the level). Weight = 1 / predicted propensity for respondents, trimmed (clipped) at the 1st and
+   99th percentiles of the respondents' weights, normalized to sum to the number of respondents (1,254).
+S3 Pillars (Appendix A.1): policy 0 none or draft only / 1 written district or school policy / 2 written and at least 3 of 5 topics;
+   student use encouraged 1 if the stance is "actively encouraged ... with clear rules"; teacher adoption = mean of the four June 2022 to 2025
+   indicators (mean of non-blank years, missing if all blank); principal-use breadth = share of four tasks checked (blank check = 0);
+   future integration 1 if "extensive" or "embedded"; tutoring license 1 if yes (unsure = 0); PD 0 none / 1 by June 2025 / 2 received and
+   perceived effective (top two of a five-point effectiveness scale).
+S4 Index (Kling, Liebman and Katz 2007): standardize each pillar to the IPW-weighted mean and SD of all retained respondents; a missing
+   standardized pillar is set to 0 (the weighted mean) when at least one pillar is present; average over the seven; re-standardize the
+   average to IPW-weighted mean 0 and SD 1 over all retained respondents.
+S5 Disadvantage regressions: WLS of the index on the measure with IPW weights, HC1 robust standard errors (Stata "robust").
+   Baseline: measure + its missingness indicator (dropped when constant). Controls: + block group Black, Hispanic, Asian shares, their
+   missingness indicators, state fixed effects. Samples: FRPL and SEDA on the public sample (see switch public_sample); income on all schools
+   = public, charter and private (the 26 of other type left out). Standardized slope = the same regression with the measure standardized to
+   IPW-weighted mean 0, SD 1 in the regression sample; SEDA and income slopes are multiplied by -1 in the Figure 3(d) output so that all
+   read as "one SD more disadvantage".
+S6 Sector regressions (Table C.2): index on charter indicator in the public sample (traditional public + charter); index on private
+   indicator in the non-charter sample (traditional public + private). Controls: log income, Black, Hispanic, Asian shares, missingness
+   indicators, state fixed effects. Sector from the survey's reported type.
+
+CHOICES THE PAPER LEAVES OPEN (each a named switch in code/settings.json; default chosen first, the others diagnostics only)
+C1 pd_pillar_top (gap 1 of the score): the top code of the PD pillar. Appendix A.1 (appendix printed page 5): "received PD and perceived as
+   effective". Notes of Figures C.1, C.2, C.4, C.5: an additional point when at least 25 percent of instructional staff completed at least two
+   hours of PD. Default "effective" (A.1 is named in the main text as giving the full coding rules, section 6.1). Alternative "staff25_2h".
+C2 public_sample (gap 2 of the score): why the FRPL and SEDA regressions use 932 of 1,085 public and charter schools (Table C.1) is not stated.
+   Default "common_observed": public and charter schools whose FRPL share and SEDA achievement are both observed (not imputed). Reason: both
+   columns have the same N, which a measure-by-measure rule would give only by chance, and the notes of Figure C.5 speak of a "common
+   public-school sample". Alternatives "all_public" (all 1,085 with imputed values flagged) and "nlsd_linked" (schools linked to NLSD).
+C3 logit_income: log median income (Table A.2 notes, default) or median income in levels (footnote 4).
+C4 trim_on: clip the respondents' weights at their 1st and 99th percentiles (default) or clip the propensities.
+C5 index_missing: Kling rule, missing standardized pillar = 0 and divide by 7 (default) or mean of the available pillars.
+C6 measure_std_weighted: standardize the disadvantage measure with IPW weights in the regression sample (default) or unweighted.
+C7 index_std_base: standardize pillars and index over all retained respondents (default) or over the regression sample.
+C8 sector_source: survey-reported type (default) or frame sector.
+C9 impute_means: fill missing covariates by LEA, county, frame means (default on, footnote 3) or leave missing with the indicator.
+
+TESTS THAT MUST FAIL ON A WRONG INPUT OR A WRONG STEP (written before the code runs)
+T1 Merge key: every survey invite_id is in the frame once; the frame sector agrees with the survey type for most rows; a survey keyed on a
+   wrong column, or a frame with a duplicated id, stops the run.
+T2 Weights: weights sum to the number of respondents; the IPW-weighted respondent means of the logit predictors are closer to the frame
+   means than the raw respondent means (the check of Table A.2); weights from p instead of 1/p, or no weights, fail it.
+T3 Filter: the FRPL and SEDA regressions contain no private and no other-type school; their N equals an independent count from the raw files
+   under the switch; the income regression has public, charter and private schools only.
+T4 Pillar coding: hand-made rows with known pillar values (policy with 2 topics = 1, with 3 = 2; draft only = 0; PD by switch).
+T5 Index: IPW-weighted mean 0 and SD 1 over its base; an independent implementation in test/ of S3 to S5 written apart from code/ gives the
+   same slopes to 1e-8.
+T6 Planted errors (test/plant_errors.py): a wrong filter (private kept in the FRPL sample), a wrong weight (p for 1/p), a wrong merge key,
+   a wrong aggregation (index = sum of raw pillars) must each make at least one test fail; this is run before the second check.
+T7 Clean copy: run from a copy in mktemp -d; outputs identical.
+
+SEEN BEFORE THIS NOTE
+The paper's text (sections 3, 6, Appendix A.1, Tables A.2, A.3, C.1, C.2 notes, Figure 3, 4, C.1 notes) and the score's wiki page with the
+intake reading of Figure 3(d). No result of ours exists.
+
+Added after the first runs (dated; the lines above are unchanged):
+Tue Dec 29 19:14:01 PST 2026: C9 option false was not usable as first written (the logit cannot take blanks). It now means the missing-indicator method:
+  a blank covariate is set to 0 and its flag column carries it, in the logit and in the regressions. Default (true) unchanged.
+  Also found by test T5 during the build, before any check: the county and frame means of footnote 3 were first computed over values
+  already filled at the LEA step; corrected to means of observed schools only, as S1 says. Made-up data only; no target is involved.
